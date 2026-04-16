@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: legendary-tanvi-bdf4f8500a-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-1528d6-coll-15300624b6eb47a5b0db4f77643e7470/ # e.g. /infallible-naveen-... legendary-tanvi-bdf4f8500a/
+  scaleTargetRef:
+    name: legendary-tanvi-bdf4f8500a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: legendary-tanvi-bdf4f8500a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
